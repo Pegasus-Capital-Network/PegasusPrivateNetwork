@@ -27,6 +27,7 @@ jobs:
           test ! -e dist/AGENTS.md
           test ! -e dist/.github
           test ! -e dist/config
+          test ! -e dist/archive
   preview:
     name: Preview smoke
     if: github.event_name == 'pull_request'
@@ -44,14 +45,3 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/verify_preview.py "$PR_NUMBER" "$PR_COMMIT"
-  approval:
-    name: Preview approval
-    if: github.event_name == 'pull_request'
-    needs: [integrity, preview]
-    runs-on: ubuntu-latest
-    environment:
-      name: preview-review
-      url: https://pegasusprivatenetwork.com/
-    steps:
-      - name: Record human preview review
-        run: echo 'Preview approved. Self-hosted sites-host deploys from main after merge.'

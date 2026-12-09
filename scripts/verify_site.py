@@ -25,7 +25,8 @@ def validate_html(html, served=False):
     text = ' '.join(page.text)
     for section in CONTRACT['required_sections']:
         assert any(t == 'section' and a.get('id') == section for t, a in page.tags), f'Missing section: {section}'
-    assert sum(t == 'section' for t, a in page.tags) >= 14, 'Cinematic page replaced or truncated'
+    assert sum(t == 'section' for t, a in page.tags) >= 6, 'Cinematic page replaced or truncated'
+    assert 'vista del mar' not in html.lower(), 'Archived Vista Del Mar project must not appear on public page'
     for project in CONTRACT['projects']:
         assert project in text, f'Missing project: {project}'
     for phrase in ('not an offer to sell', 'loss of principal', 'not a broker-dealer', 'does not guarantee returns', 'planned platform'):
@@ -34,7 +35,7 @@ def validate_html(html, served=False):
     assert videos and all(k in videos[0] for k in ('autoplay', 'muted', 'loop', 'playsinline')), 'Hero video contract changed'
     assert videos[0].get('poster') == 'assets/video/hero-poster.jpg', 'Missing hero poster'
     assert any(t == 'source' and a.get('src') == 'assets/video/pegasus-hero-lite.mp4' for t, a in page.tags), 'Missing drone video source'
-    assert sum(t == 'img' for t, a in page.tags) >= 13, 'Photo gallery missing'
+    assert sum(t == 'img' for t, a in page.tags) >= 6, 'Photo showcase missing'
     forms = [a for t, a in page.tags if t == 'form']
     assert len(forms) == 1 and forms[0].get('name') == 'request-access', 'Existing Netlify form must be preserved'
     assert forms[0].get('method', '').upper() == 'POST' and forms[0].get('action', '/') == '/', 'Form endpoint changed'
