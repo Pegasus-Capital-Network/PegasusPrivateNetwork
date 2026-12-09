@@ -32,10 +32,14 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: integrity
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Verify exact preview commit, educational content, form and media
+      - name: Build exact PR commit into dist/
+        env:
+          COMMIT_REF: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/build_site.py
+      - name: Verify exact preview commit, educational content, form and media over HTTP
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_COMMIT: ${{ github.event.pull_request.head.sha }}
@@ -47,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: preview-review
-      url: https://deploy-preview-${{ github.event.pull_request.number }}--vermillion-bavarois-9a6182.netlify.app/
+      url: https://pegasusprivatenetwork.com/
     steps:
       - name: Record human preview review
-        run: echo 'Preview approved. This workflow has no Netlify credential and cannot publish production.'
+        run: echo 'Preview approved. Self-hosted sites-host deploys from main after merge.'
