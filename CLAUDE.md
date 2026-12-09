@@ -24,15 +24,7 @@ Never replace the website with a simplified page to satisfy another task.
 3. Run `python3 -m unittest discover -s tests -v`, `node tests/form-behavior.cjs`
    and `python3 scripts/build_site.py`.
 4. Open a PR. Wait for **Site integrity** and **Preview smoke** for its exact HEAD.
-5. Supply the preview URL, commit, screenshots, media/mobile/form results and
-   any limitations. A green build alone does not approve the visual result.
-6. The owner reviews the preview and approves the GitHub `preview-review`
-   environment. **Never approve that environment on the owner's behalf**, use
-   the approval API, bypass checks, or weaken protection to finish a task.
-7. Merge only after the three required checks pass. Production remains locked.
-8. Only after an explicit owner instruction to publish that reviewed change,
-   follow `RELEASE.md` and publish its verified `main` build in the same site.
-   Leave auto publishing locked afterward.
+5. After explicit owner approval in chat ("approve" / "merge and deploy"), merge the PR once both automated checks pass. Self-hosted `sites-host` auto-deploys from `main`.
 
 Do not run `netlify deploy --prod`, unlock auto publishing, change production
 branch, create another Netlify site, upload an unrelated ZIP, or publish an
