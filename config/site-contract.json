@@ -4,11 +4,7 @@
   "production_url": "https://pegasusprivatenetwork.com/",
   "required_sections": [
     "start",
-    "tokenization",
-    "dashboards",
-    "issuance",
     "assets",
-    "marketplace",
     "network",
     "faq",
     "contact"

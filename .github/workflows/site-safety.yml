@@ -27,6 +27,7 @@ jobs:
           test ! -e dist/AGENTS.md
           test ! -e dist/.github
           test ! -e dist/config
+          test ! -e dist/archive
   preview:
     name: Preview smoke
     if: github.event_name == 'pull_request'
