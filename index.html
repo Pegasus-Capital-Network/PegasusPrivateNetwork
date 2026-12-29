@@ -65,7 +65,7 @@
 
     <section id="assets" class="section portfolio compact-sec reveal">
       <p class="section-index">02 — Representative asset categories</p>
-      <h2>From single developments to stabilized real estate.</h2>
+      <h2>How to evaluate residential real estate.</h2>
       <p class="muted max">Illustrative categories showing the types of real assets suited for structured private participation. Not active public offerings.</p>
 
       <div class="compact-assets">
@@ -99,27 +99,27 @@
         <article class="ca-card">
           <img src="assets/images/hollyline-2.webp" alt="Hollyline Estate interior view" loading="lazy" />
           <div class="ca-body">
-            <p class="eyebrow">Stabilized Asset</p>
+            <p class="eyebrow">Occupancy</p>
             <h3>Hollyline Estate</h3>
-            <p>Prime stabilized real estate focused on scarcity, privacy, and long-term value preservation.</p>
+            <p>What occupancy records and operating history would help assess whether a property has stabilized?</p>
           </div>
         </article>
 
         <article class="ca-card">
-          <img src="assets/images/noble-1.webp" alt="Noble Avenue completed exterior" loading="lazy" />
+          <img src="assets/images/noble-1.webp" alt="Noble Avenue exterior" loading="lazy" />
           <div class="ca-body">
-            <p class="eyebrow">Completed Asset</p>
+            <p class="eyebrow">Project milestones</p>
             <h3>Noble Avenue</h3>
-            <p>Completed residential asset demonstrating full-cycle capital deployment through monetization.</p>
+            <p>Which documents distinguish construction completion from a sale and the receipt of proceeds?</p>
           </div>
         </article>
 
         <article class="ca-card">
-          <img src="assets/images/missouri-1.webp" alt="Missouri Residences income property" loading="lazy" />
+          <img src="assets/images/missouri-1.webp" alt="Missouri Residences" loading="lazy" />
           <div class="ca-body">
-            <p class="eyebrow">Income-Producing</p>
+            <p class="eyebrow">Rental analysis</p>
             <h3>Missouri Residences</h3>
-            <p>Cash-flowing residential category designed for long-term income stability and real-asset backing.</p>
+            <p>How would vacancy, maintenance and other operating costs affect projected rental cash flow?</p>
           </div>
         </article>
       </div>
@@ -172,6 +172,7 @@
         <p class="section-index">05 — Request access</p>
         <h2>Private access begins with qualification.</h2>
         <p class="legal-note left"><strong>Important disclosures:</strong> This website is for informational and network-access purposes only and is not an offer to sell securities, tokens, or investment products. Pegasus is not a broker-dealer, funding portal, investment adviser, or exchange; it does not raise capital, custody assets, and does not guarantee returns or liquidity. Any future offering would be made only by its own issuer under applicable securities exemptions with full offering documents. Tokenized real assets involve significant risk, including loss of principal and limited or no resale market. Registering interest creates no obligation on either side.</p>
+        <p class="legal-note left" id="request-privacy"><strong>Request privacy notice.</strong> Netlify Forms receives and stores your name, email, role, area of interest and any message you include. Pegasus uses these details to review your request and respond. Please omit sensitive financial information and identity documents.</p>
       </div>
       <form method="POST" name="request-access" data-netlify="true">
         <input type="hidden" name="form-name" value="request-access" />
@@ -180,6 +181,7 @@
         <label>I am a<select name="role"><option>Investor</option><option>Developer / Sponsor</option><option>Lender</option><option>Broker</option><option>Strategic Partner</option></select></label>
         <label>Area of interest<select name="interest"><option>Real asset tokenization</option><option>Digital asset access</option><option>Private network membership</option><option>Capital partnership</option><option>Future marketplace</option></select></label>
         <label>Message<textarea name="message" rows="4"></textarea></label>
+        <label><input type="checkbox" name="request-consent" value="yes" required aria-describedby="request-privacy" style="width:auto" /> I agree to the use of my information to review and respond to this request as described in the <a href="#request-privacy">request privacy notice</a>.</label>
         <button class="button primary" type="submit">Request Access</button>
         <p id="form-status" role="status" aria-live="polite"></p>
       </form>
