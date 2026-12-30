@@ -143,3 +143,6 @@ footer{padding:5rem 5vw;display:flex;align-items:flex-start;justify-content:spac
 footer{padding:3.5rem 5vw}
 @media(max-width:1024px){.compact-assets,.eco-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.compact-sec{padding:3.75rem 1.2rem}.compact-assets,.eco-grid{grid-template-columns:1fr}}
+
+/* The hosting server adds a floating Pegasus bar to every page. Hidden at the owner's request, Dec 29 2026. */
+#peg-net-bar{display:none!important}
